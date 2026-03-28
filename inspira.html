@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TalentArena</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CSS VARIABLES
+   ============================================================ */
+:root {
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --blue-light: #dbeafe;
+  --blue-muted: #eff6ff;
+  --text: #111827;
+  --muted: #6b7280;
+  --light: #9ca3af;
+  --bg: #f3f4f6;
+  --white: #ffffff;
+  --border: #e5e7eb;
+  --border2: #d1d5db;
+  --green: #16a34a;
+  --green-bg: #dcfce7;
+  --amber: #d97706;
+  --amber-bg: #fef3c7;
+  --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.10);
+  --r: 10px;
+  --r-sm: 6px;
+  --r-lg: 16px;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.6; min-height: 100vh; }
+h1, h2, h3, h4 { font-family: 'Sora', sans-serif; line-height: 1.2; }
+button, input, textarea { font-family: 'DM Sans', sans-serif; }
+
+/* ============================================================
+   NAV
+   ============================================================ */
+#nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 60px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 18px; color: var(--text); cursor: pointer; user-select: none; }
+.nav-logo svg { color: var(--blue); }
+#nav-actions { display: flex; align-items: center; gap: 16px; }
+.nav-btn { background: none; border: none; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; transition: color .15s; }
+.nav-btn:hover { color: var(--blue); }
+.nav-tag { font-size: 12px; font-weight: 600; padding: 3px 10px; background: var(--blue-muted); color: var(--blue); border-radius: 99px; }
+
+/* ============================================================
+   PAGE SYSTEM
+   ============================================================ */
+.page { display: none; animation: fadeIn .22s ease; }
+.page.active { display: block; }
+.page-flex.active { display: flex; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+/* ============================================================
+   SHARED UTILITIES
+   ============================================================ */
+.card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r); padding: 24px; box-shadow: var(--shadow); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: var(--r-sm); font-weight: 600; font-size: 15px; border: none; transition: all .18s; cursor: pointer; }
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: var(--blue-dark); }
+.btn-outline { background: transparent; color: var(--text); border: 1.5px solid var(--border2); }
+.btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+.pill { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+.pill-blue { background: var(--blue); color: #fff; }
+.pill-green { background: var(--green-bg); color: var(--green); }
+.pill-amber { background: var(--amber-bg); color: var(--amber); }
+
+/* ============================================================
+   HOME PAGE
+   ============================================================ */
+#page-home {
+  min-height: calc(100vh - 60px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px 60px;
+}
+#page-home.active { display: flex; }
+.hero-badge { display: inline-block; padding: 8px 20px; border: 1.5px solid var(--blue); border-radius: var(--r-sm); color: var(--blue); font-size: 14px; font-weight: 500; margin-bottom: 32px; background: var(--white); }
+.hero-title { font-size: clamp(36px, 5vw, 58px); font-weight: 800; max-width: 700px; }
+.hero-title .blue { color: var(--blue); }
+.hero-sub { margin-top: 18px; color: var(--muted); font-size: 18px; max-width: 480px; }
+.hero-stats { margin-top: 56px; display: flex; width: 100%; max-width: 500px; border-top: 1px solid var(--border); padding-top: 36px; }
+.stat-item { flex: 1; text-align: center; padding: 0 20px; }
+.stat-item + .stat-item { border-left: 1px solid var(--border); }
+.stat-num { font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 700; color: var(--blue); }
+.stat-label { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+/* ============================================================
+   PROFILE PAGE
+   ============================================================ */
+#page-profile { padding: 40px 24px; }
+.profile-grid { display: grid; grid-template-columns: 1fr 310px; gap: 24px; max-width: 880px; margin: 0 auto; }
+.profile-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 32px; box-shadow: var(--shadow); }
+.field { margin-bottom: 20px; }
+.field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 7px; }
+.field input { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border2); border-radius: var(--r-sm); font-size: 15px; color: var(--text); outline: none; transition: border-color .15s; }
+.field input::placeholder { color: var(--light); }
+.field input:focus { border-color: var(--blue); }
+.field input.err { border-color: #ef4444; }
+.err-msg { font-size: 12px; color: #ef4444; margin-top: 4px; display: none; }
+.avatar-row { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; }
+.avatar-circle { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--blue); background: var(--blue-muted); display: flex; align-items: center; justify-content: center; color: var(--blue); flex-shrink: 0; overflow: hidden; }
+.avatar-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.side-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 22px; box-shadow: var(--shadow); }
+.side-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.side-header h3 { font-size: 15px; font-weight: 700; }
+.proc-item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+.proc-item svg { color: var(--blue); flex-shrink: 0; }
+.perf-note { margin-top: 14px; background: var(--blue-muted); border: 1px solid var(--blue-light); border-radius: var(--r); padding: 14px; font-size: 13px; color: var(--blue); text-align: center; font-weight: 500; }
+
+/* ============================================================
+   ASSESSMENT / CHAT PAGE
+   ============================================================ */
+#page-assessment { height: calc(100vh - 60px); flex-direction: column; background: var(--bg); }
+#page-assessment.active { display: flex; }
+.assess-header { background: var(--white); border-bottom: 1px solid var(--border); padding: 12px 32px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.level-tabs { display: flex; gap: 10px; }
+.level-tab { padding: 7px 18px; border-radius: var(--r-sm); font-size: 14px; font-weight: 600; border: 1.5px solid var(--border2); background: var(--white); color: var(--muted); transition: all .18s; }
+.level-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+.level-tab.done { background: var(--green-bg); color: var(--green); border-color: #86efac; }
+.prog-bar { height: 4px; background: var(--border); flex-shrink: 0; }
+.prog-fill { height: 100%; background: var(--blue); transition: width .5s ease; border-radius: 2px; }
+.chat-wrap { flex: 1; overflow-y: auto; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.bubble { max-width: 640px; padding: 14px 18px; border-radius: 14px; font-size: 15px; line-height: 1.65; box-shadow: var(--shadow); animation: bubIn .2s ease; }
+@keyframes bubIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+.bub-ai { background: var(--white); border: 1px solid var(--border); border-radius: 4px 14px 14px 14px; }
+.bub-user { background: var(--blue); color: #fff; border-radius: 14px 4px 14px 14px; align-self: flex-end; }
+.bub-sys { background: var(--blue-muted); border: 1px solid var(--blue-light); color: var(--blue); border-radius: 10px; font-size: 14px; font-weight: 500; align-self: center; text-align: center; max-width: 380px; }
+.chat-footer { border-top: 1px solid var(--border); background: var(--white); padding: 16px 32px; flex-shrink: 0; }
+.input-row { display: flex; gap: 10px; align-items: center; border: 1.5px solid var(--border2); border-radius: var(--r); padding: 10px 14px; transition: border-color .15s; }
+.input-row:focus-within { border-color: var(--blue); }
+.input-row input { flex: 1; border: none; outline: none; font-size: 15px; color: var(--text); background: transparent; }
+.input-row input::placeholder { color: var(--light); }
+.input-row input:disabled { opacity: .5; }
+.send-btn { background: var(--blue); color: #fff; border: none; border-radius: var(--r-sm); padding: 9px 18px; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px; transition: background .15s; cursor: pointer; flex-shrink: 0; }
+.send-btn:hover:not(:disabled) { background: var(--blue-dark); }
+.send-btn:disabled { opacity: .5; cursor: not-allowed; }
+.level-hint { font-size: 12px; color: var(--light); margin-top: 8px; text-align: center; }
+
+/* ============================================================
+   PROCESSING PAGE
+   ============================================================ */
+#page-processing { min-height: calc(100vh - 60px); display: none; align-items: center; justify-content: center; padding: 40px 24px; }
+#page-processing.active { display: flex; }
+.proc-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 48px 40px; max-width: 530px; width: 100%; box-shadow: var(--shadow-md); text-align: center; }
+.spinner-wrap { width: 64px; height: 64px; border-radius: 50%; background: var(--blue); display: flex; align-items: center; justify-content: center; margin: 0 auto 22px; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.steps-list { display: flex; flex-direction: column; gap: 10px; text-align: left; margin-top: 28px; }
+.step-row { display: flex; align-items: center; gap: 14px; padding: 13px 16px; border: 1.5px solid var(--border); border-radius: var(--r); transition: all .3s; }
+.step-row.done { background: var(--blue-muted); border-color: var(--blue-light); }
+.step-row.running { background: var(--blue-muted); border-color: var(--blue); }
+.step-icon { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.step-icon.done { background: var(--blue); color: #fff; }
+.step-icon.running { background: var(--blue); color: #fff; }
+.step-icon.pending { background: var(--border); }
+.step-text h4 { font-size: 14px; font-weight: 700; }
+.step-text p { font-size: 12px; color: var(--muted); }
+
+/* ============================================================
+   RESULTS PAGE
+   ============================================================ */
+#page-results { padding: 32px 24px; }
+.res-inner { max-width: 720px; margin: 0 auto; }
+.res-header { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+.res-avatar { width: 52px; height: 52px; border-radius: 50%; border: 2.5px solid var(--blue); background: var(--blue-muted); display: flex; align-items: center; justify-content: center; color: var(--blue); flex-shrink: 0; overflow: hidden; }
+.res-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.score-big { font-family: 'Sora', sans-serif; font-size: 50px; font-weight: 800; line-height: 1; }
+.score-big span { font-size: 22px; color: var(--muted); font-weight: 500; }
+.score-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 4px; }
+.bar-bg { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; margin-top: 7px; }
+.bar-fill { height: 100%; background: var(--blue); border-radius: 99px; transition: width 1.1s cubic-bezier(.22,1,.36,1); }
+.brow { margin-bottom: 15px; }
+.brow-top { display: flex; justify-content: space-between; font-size: 14px; }
+.brow-top .pct { font-weight: 700; color: var(--blue); }
+.verify-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vi { border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px 14px; display: flex; align-items: flex-start; gap: 10px; }
+.vi-icon { flex-shrink: 0; font-size: 16px; margin-top: 2px; }
+.vi h4 { font-size: 13px; font-weight: 700; }
+.vi p { font-size: 12px; color: var(--muted); }
+.expert-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.exp-card { border: 1px solid var(--border); border-radius: var(--r-sm); padding: 14px; }
+.exp-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.exp-top h4 { font-size: 13px; font-weight: 700; }
+.exp-card p { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.lres { border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.lres-icon { width: 32px; height: 32px; border-radius: 50%; background: var(--blue-muted); color: var(--blue); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; font-weight: 700; }
+.lres-info { flex: 1; }
+.lres-info h4 { font-size: 14px; font-weight: 700; }
+.lres-info p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.lres-score { font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 700; color: var(--blue); }
+.top-banner { background: var(--blue-muted); border: 1.5px solid var(--blue-light); border-radius: var(--r); padding: 18px; display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.star-circle { width: 42px; height: 42px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; }
+.res-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.res-actions .btn { justify-content: center; }
+
+/* ============================================================
+   RANKINGS PAGE
+   ============================================================ */
+#page-rankings { padding: 32px; max-width: 800px; margin: 0 auto; }
+.page-title { font-size: 28px; font-weight: 800; }
+.page-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.tabs { display: flex; border-bottom: 1.5px solid var(--border); margin: 22px 0 0; }
+.tab { padding: 10px 20px; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; border: none; background: none; border-bottom: 2.5px solid transparent; margin-bottom: -1.5px; transition: all .15s; }
+.tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+.tab:hover:not(.active) { color: var(--text); }
+.tab-pane { display: none; margin-top: 22px; }
+.tab-pane.active { display: block; }
+.chart-label { font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+.bar-chart-wrap { display: flex; }
+.chart-y { display: flex; flex-direction: column; justify-content: space-between; height: 120px; font-size: 10px; color: var(--muted); text-align: right; padding-right: 8px; }
+.bar-chart-bars { display: flex; align-items: flex-end; gap: 8px; height: 120px; flex: 1; }
+.bar-grp { display: flex; flex-direction: column; align-items: center; flex: 1; gap: 5px; }
+.bar-grp .bar { width: 100%; border-radius: 4px 4px 0 0; }
+.bar-grp .lbl { font-size: 10px; color: var(--muted); }
+.top3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.rank-card { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--r); padding: 16px; position: relative; }
+.rank-card.first { border-color: var(--blue); }
+.rc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.rc-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+.rc-score { font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700; color: var(--blue); }
+.rc-name { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+.rc-skills { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.star-flag { position: absolute; top: -10px; right: 12px; font-size: 18px; }
+.rtable { width: 100%; border-collapse: collapse; }
+.rtable th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: left; padding: 10px 12px; border-bottom: 1.5px solid var(--border); }
+.rtable td { padding: 13px 12px; border-bottom: 1px solid var(--border); font-size: 14px; vertical-align: middle; }
+.rtable tr:hover td { background: var(--bg); }
+.spill { display: inline-block; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+.spill-ex { background: var(--blue); color: #fff; }
+.spill-st { border: 1.5px solid var(--border2); color: var(--text); }
+.spill-gd { border: 1.5px solid var(--border2); color: var(--muted); }
+.summary-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 20px; }
+.sumcard { background: var(--white); border: 1px solid var(--border); border-radius: var(--r); padding: 16px; }
+.sumcard .sl { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.sumcard .sv { font-family: 'Sora', sans-serif; font-size: 24px; font-weight: 700; color: var(--blue); }
+.ctable { width: 100%; border-collapse: collapse; }
+.ctable th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: left; padding: 10px 12px; border-bottom: 1.5px solid var(--border); }
+.ctable td { padding: 13px 12px; border-bottom: 1px solid var(--border); font-size: 14px; vertical-align: middle; }
+.ctable tr:hover td { background: var(--bg); }
+.cbx { width: 16px; height: 16px; accent-color: var(--blue); cursor: pointer; }
+.skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 14px; }
+.sk-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r); padding: 14px; }
+.sk-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.sk-pts { font-family: 'Sora', sans-serif; font-weight: 700; color: var(--blue); font-size: 14px; }
+.sk-name { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+.sk-growth { font-size: 12px; color: var(--muted); }
+.sk-growth span { color: var(--green); font-weight: 600; }
+.dbadge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; }
+.dbadge-h { background: var(--blue-muted); color: var(--blue); }
+.dbadge-m { background: var(--bg); color: var(--muted); }
+.trend-sum { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 14px; }
+.ts-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r); padding: 14px; }
+.ts-lbl { font-size: 12px; color: var(--muted); }
+.ts-val { font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700; color: var(--blue); margin-top: 4px; }
+.how-box { background: var(--white); border: 1.5px solid var(--blue); border-radius: var(--r); padding: 18px; margin-top: 14px; }
+.how-box h4 { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+.how-box ul { padding-left: 18px; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 700px) {
+  .profile-grid, .verify-grid, .expert-grid, .top3, .res-actions { grid-template-columns: 1fr; }
+  .skills-grid, .trend-sum, .summary-row { grid-template-columns: 1fr 1fr; }
+  #nav, #page-rankings, .chat-wrap, .chat-footer, .assess-header { padding-left: 16px; padding-right: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<nav id="nav">
+  <div class="nav-logo" onclick="goHome()">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </svg>
+    TalentArena
+  </div>
+  <div id="nav-actions"></div>
+</nav>
+
+<!-- ============================================================
+     PAGE: HOME
+     ============================================================ -->
+<div id="page-home" class="page">
+  <span class="hero-badge">Next-Gen Recruitment Platform</span>
+  <h1 class="hero-title">Discover Top Talent Through<br><span class="blue">Intelligent Evaluation</span></h1>
+  <p class="hero-sub">Discover exceptional talent through intelligent evaluation</p>
+  <div style="margin-top:36px">
+    <button class="btn btn-primary" style="padding:15px 36px;font-size:16px;" onclick="goTo('profile')">
+      Begin Assessment &nbsp;→
+    </button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Evaluation Levels</div></div>
+    <div class="stat-item"><div class="stat-num">360°</div><div class="stat-label">Assessment</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Objective</div></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: PROFILE
+     ============================================================ -->
+<div id="page-profile" class="page">
+  <div class="profile-grid">
+    <div class="profile-card">
+      <h2 style="font-size:24px;font-weight:800;margin-bottom:4px">Your Profile</h2>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:26px">Share your professional information</p>
+
+      <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px">Profile Picture</div>
+      <div class="avatar-row">
+        <div class="avatar-circle" id="avatar-preview">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+        </div>
+        <div>
+          <label for="photo-input" class="btn btn-outline" style="padding:8px 16px;font-size:13px;cursor:pointer;">⬆ Upload Photo</label>
+          <input type="file" id="photo-input" accept="image/*" style="display:none" onchange="previewPhoto(this)">
+          <div style="font-size:12px;color:var(--light);margin-top:6px">JPG, PNG or GIF. Max size 5MB.</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Full Name *</label>
+        <input type="text" id="f-name" placeholder="Enter your full name">
+        <div class="err-msg" id="err-name">Please enter your full name</div>
+      </div>
+      <div class="field">
+        <label>Core Skills *</label>
+        <input type="text" id="f-skills" placeholder="e.g. React, Python, Machine Learning">
+        <div class="err-msg" id="err-skills">Please enter at least one skill</div>
+      </div>
+      <div class="field">
+        <label>Years of Experience *</label>
+        <input type="number" id="f-exp" placeholder="Enter years" min="0" max="50">
+        <div class="err-msg" id="err-exp">Please enter years of experience</div>
+      </div>
+      <div class="field">
+        <label>LinkedIn Profile</label>
+        <input type="text" id="f-linkedin" placeholder="https://linkedin.com/in/...">
+      </div>
+
+      <button class="btn btn-primary" style="width:100%;padding:14px;" onclick="startAssessment()">
+        Start Assessment
+      </button>
+    </div>
+
+    <div>
+      <div class="side-card" style="margin-bottom:14px">
+        <div class="side-header">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <h3>Assessment Process</h3>
+        </div>
+        <div class="proc-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Multi-level evaluation system
+        </div>
+        <div class="proc-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          Comprehensive skill validation
+        </div>
+        <div class="proc-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Multiple perspective analysis
+        </div>
+        <div class="proc-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Market fit evaluation
+        </div>
+      </div>
+      <div class="perf-note">Complete all levels to receive your detailed performance report</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: ASSESSMENT
+     ============================================================ -->
+<div id="page-assessment" class="page page-flex">
+  <div class="assess-header">
+    <div class="level-tabs">
+      <div class="level-tab active" id="ltab-1">Level 1</div>
+      <div class="level-tab" id="ltab-2">Level 2</div>
+      <div class="level-tab" id="ltab-3">Level 3</div>
+    </div>
+    <div id="assess-counter" style="font-size:13px;color:var(--muted)"></div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:3%"></div></div>
+  <div class="chat-wrap" id="chat-wrap"></div>
+  <div class="chat-footer">
+    <div class="input-row">
+      <input type="text" id="chat-in" placeholder="Type your response…"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}">
+      <button class="send-btn" id="send-btn" onclick="sendMsg()" disabled>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>Send
+      </button>
+    </div>
+    <div class="level-hint" id="level-hint"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: PROCESSING
+     ============================================================ -->
+<div id="page-processing" class="page page-flex" style="flex-direction:column;">
+  <div class="proc-card">
+    <div class="spinner-wrap">
+      <svg class="spin" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5">
+        <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+      </svg>
+    </div>
+    <h2 style="font-size:24px;font-weight:800;margin-bottom:6px">Processing Assessment</h2>
+    <p style="font-size:14px;color:var(--muted)">Running comprehensive evaluation system</p>
+    <div class="steps-list">
+      <div class="step-row done" id="ps-1">
+        <div class="step-icon done">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="step-text"><h4>Analyzing Responses</h4><p>Processing your answers</p></div>
+      </div>
+      <div class="step-row running" id="ps-2">
+        <div class="step-icon running">
+          <svg class="spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+            <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+          </svg>
+        </div>
+        <div class="step-text"><h4>Evaluating Skills</h4><p>Assessing technical capabilities</p></div>
+      </div>
+      <div class="step-row pending" id="ps-3">
+        <div class="step-icon pending"></div>
+        <div class="step-text"><h4>Checking Culture Fit</h4><p>Analyzing team compatibility</p></div>
+      </div>
+      <div class="step-row pending" id="ps-4">
+        <div class="step-icon pending"></div>
+        <div class="step-text"><h4>Calculating Score</h4><p>Computing final results</p></div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:20px">This may take a few moments. Please don't close this window.</p>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: RESULTS
+     ============================================================ -->
+<div id="page-results" class="page">
+  <div class="res-inner">
+    <div class="res-header">
+      <div class="res-avatar" id="res-avatar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+      </div>
+      <div>
+        <h2 style="font-size:24px;font-weight:800">Assessment Results</h2>
+        <p id="res-label" style="font-size:13px;color:var(--muted)">Complete evaluation for Candidate</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <div class="score-label">Overall Performance</div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div class="score-big" id="res-score">— <span>/100</span></div>
+        <span class="pill" id="res-pill">—</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <h3 style="font-size:16px;font-weight:700;margin-bottom:18px">Performance Breakdown</h3>
+      <div id="breakdown-rows"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <h3 style="font-size:16px;font-weight:700;margin-bottom:14px">Level Results</h3>
+      <div id="level-results"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <h3 style="font-size:16px;font-weight:700;margin-bottom:14px">Verification Report</h3>
+      <div class="verify-grid">
+        <div class="vi"><div class="vi-icon">✅</div><div><h4>Profile Verified</h4><p>Confirmed</p></div></div>
+        <div class="vi"><div class="vi-icon" id="vi-skill-icon">⚠️</div><div><h4>Skill Validation</h4><p id="vi-skill">Reviewing</p></div></div>
+        <div class="vi"><div class="vi-icon">✅</div><div><h4>Market Ready</h4><p>Confirmed</p></div></div>
+        <div class="vi"><div class="vi-icon">📈</div><div><h4>Performance Score</h4><p id="vi-perf">—</p></div></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <h3 style="font-size:16px;font-weight:700;margin-bottom:14px">Expert Evaluations</h3>
+      <div class="expert-grid">
+        <div class="exp-card">
+          <div class="exp-top"><h4>Technical Lead</h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <button class="btn btn-primary" style="padding:5px 14px;font-size:12px">Recommend</button>
+          <p id="exp-tech">—</p>
+        </div>
+        <div class="exp-card">
+          <div class="exp-top"><h4>Team Manager</h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <button class="btn btn-primary" style="padding:5px 14px;font-size:12px">Recommend</button>
+          <p id="exp-mgr">—</p>
+        </div>
+        <div class="exp-card">
+          <div class="exp-top"><h4>Culture Advisor</h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <button class="btn btn-primary" style="padding:5px 14px;font-size:12px">Recommend</button>
+          <p id="exp-cult">—</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="top-banner" id="top-banner" style="display:none">
+      <div class="star-circle">⭐</div>
+      <div>
+        <h4 style="font-size:16px;font-weight:700">🏅 Top Performer</h4>
+        <p style="font-size:13px;color:var(--muted);margin-top:2px">Outstanding performance across all evaluation criteria</p>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button class="btn btn-outline" onclick="goHome()">Back to Home</button>
+      <button class="btn btn-primary" onclick="goTo('rankings')">View Rankings</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: RANKINGS
+     ============================================================ -->
+<div id="page-rankings" class="page">
+  <div>
+    <div class="page-title">Global Rankings</div>
+    <div class="page-sub">Top performing candidates worldwide</div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('tab-r',this)">Rankings</button>
+    <button class="tab" onclick="switchTab('tab-c',this)">Compare Candidates</button>
+    <button class="tab" onclick="switchTab('tab-t',this)">Trending Skills</button>
+  </div>
+
+  <!-- Rankings tab -->
+  <div id="tab-r" class="tab-pane active">
+    <div class="card" style="margin-bottom:20px">
+      <div class="chart-label">Score Distribution</div>
+      <div class="bar-chart-wrap">
+        <div class="chart-y"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+        <div class="bar-chart-bars">
+          <div class="bar-grp"><div class="bar" style="height:95%;background:var(--blue)"></div><div class="lbl">Sarah</div></div>
+          <div class="bar-grp"><div class="bar" style="height:92%;background:var(--blue)"></div><div class="lbl">Michael</div></div>
+          <div class="bar-grp"><div class="bar" style="height:89%;background:var(--blue)"></div><div class="lbl">Emily</div></div>
+          <div class="bar-grp"><div class="bar" style="height:87%;background:var(--blue)"></div><div class="lbl">David</div></div>
+          <div class="bar-grp"><div class="bar" style="height:84%;background:var(--blue)"></div><div class="lbl">Alex</div></div>
+          <div class="bar-grp"><div class="bar" style="height:81%;background:#9ca3af"></div><div class="lbl">Jessica</div></div>
+          <div class="bar-grp"><div class="bar" style="height:78%;background:#9ca3af"></div><div class="lbl">Chris</div></div>
+          <div class="bar-grp"><div class="bar" style="height:75%;background:#9ca3af"></div><div class="lbl">Lisa</div></div>
+          <div class="bar-grp"><div class="bar" style="height:72%;background:#9ca3af"></div><div class="lbl">Tom</div></div>
+          <div class="bar-grp"><div class="bar" style="height:69%;background:#9ca3af"></div><div class="lbl">Maria</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="top3">
+      <div class="rank-card">
+        <div class="rc-head"><span class="rc-label">🥈 #2</span><span class="rc-score">92</span></div>
+        <div class="rc-name">Michael Rodriguez</div>
+        <button class="btn btn-primary" style="padding:5px 14px;font-size:12px">Excellent Match</button>
+        <div class="rc-skills">Python, ML, TensorFlow</div>
+      </div>
+      <div class="rank-card first">
+        <span class="star-flag">⭐</span>
+        <div class="rc-head"><span class="rc-label">🏆 #1</span><span class="rc-score">95</span></div>
+        <div class="rc-name">Sarah Chen</div>
+        <button class="btn btn-primary" style="padding:5px 14px;font-size:12px">Excellent Match</button>
+        <div class="rc-skills">React, Node.js, AWS</div>
+      </div>
+      <div class="rank-card">
+        <div class="rc-head"><span class="rc-label">🥉 #3</span><span class="rc-score">89</span></div>
+        <div class="rc-name">Emily Watson</div>
+        <button class="btn btn-primary" style="padding:5px 14px;font-size:12px">Excellent Match</button>
+        <div class="rc-skills">Java, Spring, Docker</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="rtable">
+        <thead><tr><th>Rank</th><th>Candidate</th><th>Skills</th><th>Score</th><th>Status</th></tr></thead>
+        <tbody id="rankings-tbody">
+          <tr><td><b>🏆 #1</b></td><td><b>Sarah Chen 🏅</b></td><td style="color:var(--muted);font-size:13px">React, Node.js, AWS</td><td><b>95</b></td><td><span class="spill spill-ex">Excellent Match</span></td></tr>
+          <tr><td><b>🥈 #2</b></td><td><b>Michael Rodriguez</b></td><td style="color:var(--muted);font-size:13px">Python, ML, TensorFlow</td><td><b>92</b></td><td><span class="spill spill-ex">Excellent Match</span></td></tr>
+          <tr><td><b>🥉 #3</b></td><td><b>Emily Watson</b></td><td style="color:var(--muted);font-size:13px">Java, Spring, Docker</td><td><b>89</b></td><td><span class="spill spill-ex">Excellent Match</span></td></tr>
+          <tr><td>#4</td><td>David Kim</td><td style="color:var(--muted);font-size:13px">Go, Kubernetes, DevOps</td><td>87</td><td><span class="spill spill-ex">Excellent Match</span></td></tr>
+          <tr><td>#5</td><td>Alex Johnson</td><td style="color:var(--muted);font-size:13px">TypeScript, Vue, Firebase</td><td>84</td><td><span class="spill spill-ex">Excellent Match</span></td></tr>
+          <tr><td>#6</td><td>Jessica Brown</td><td style="color:var(--muted);font-size:13px">C++, Game Dev, Unity</td><td>81</td><td><span class="spill spill-st">Strong Match</span></td></tr>
+          <tr><td>#7</td><td>Chris Taylor</td><td style="color:var(--muted);font-size:13px">PHP, Laravel, MySQL</td><td>78</td><td><span class="spill spill-st">Strong Match</span></td></tr>
+          <tr><td>#8</td><td>Lisa Anderson</td><td style="color:var(--muted);font-size:13px">Swift, iOS, UIKit</td><td>75</td><td><span class="spill spill-st">Strong Match</span></td></tr>
+          <tr><td>#9</td><td>Tom Wilson</td><td style="color:var(--muted);font-size:13px">Rust, WebAssembly, Blockchain</td><td>72</td><td><span class="spill spill-gd">Good Match</span></td></tr>
+          <tr><td>#10</td><td>Maria Garcia</td><td style="color:var(--muted);font-size:13px">Angular, .NET, Azure</td><td>69</td><td><span class="spill spill-gd">Good Match</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="summary-row">
+      <div class="sumcard"><div class="sl">Total Candidates</div><div class="sv" id="rank-total">10</div></div>
+      <div class="sumcard"><div class="sl">Average Score</div><div class="sv" id="rank-avg">82</div></div>
+      <div class="sumcard"><div class="sl">Top Match Rate</div><div class="sv">50%</div></div>
+    </div>
+  </div>
+
+  <!-- Compare tab -->
+  <div id="tab-c" class="tab-pane">
+    <div class="card">
+      <div style="margin-bottom:14px">
+        <h3 style="font-size:16px;font-weight:700">Select Candidates to Compare</h3>
+        <p style="font-size:13px;color:var(--muted);margin-top:2px">Choose exactly 2 candidates to view detailed comparison</p>
+      </div>
+      <table class="ctable">
+        <thead><tr><th>Select</th><th>Rank</th><th>Candidate</th><th>Score</th><th>Skills</th></tr></thead>
+        <tbody>
+          <tr><td><input type="checkbox" class="cbx"></td><td>🏆 #1</td><td><b>Sarah Chen</b></td><td>95</td><td style="font-size:13px;color:var(--muted)">React, Node.js, AWS</td></tr>
+          <tr><td><input type="checkbox" class="cbx"></td><td>🥈 #2</td><td><b>Michael Rodriguez</b></td><td>92</td><td style="font-size:13px;color:var(--muted)">Python, ML, TensorFlow</td></tr>
+          <tr><td><input type="checkbox" class="cbx"></td><td>🥉 #3</td><td><b>Emily Watson</b></td><td>89</td><td style="font-size:13px;color:var(--muted)">Java, Spring, Docker</td></tr>
+          <tr><td><input type="checkbox" class="cbx"></td><td>#4</td><td>David Kim</td><td>87</td><td style="font-size:13px;color:var(--muted)">Go, Kubernetes, DevOps</td></tr>
+          <tr><td><input type="checkbox" class="cbx"></td><td>#5</td><td>Alex Johnson</td><td>84</td><td style="font-size:13px;color:var(--muted)">TypeScript, Vue, Firebase</td></tr>
+          <tr><td><input type="checkbox" class="cbx"></td><td>#6</td><td>Jessica Brown</td><td>81</td><td style="font-size:13px;color:var(--muted)">C++, Game Dev, Unity</td></tr>
+          <tr><td><input type="checkbox" class="cbx"></td><td>#7</td><td>Chris Taylor</td><td>78</td><td style="font-size:13px;color:var(--muted)">PHP, Laravel, MySQL</td></tr>
+          <tr><td><input type="checkbox" class="cbx"></td><td>#8</td><td>Lisa Anderson</td><td>75</td><td style="font-size:13px;color:var(--muted)">Swift, iOS, UIKit</td></tr>
+          <tr><td><input type="checkbox" class="cbx"></td><td>#9</td><td>Tom Wilson</td><td>72</td><td style="font-size:13px;color:var(--muted)">Rust, WebAssembly, Blockchain</td></tr>
+          <tr><td><input type="checkbox" class="cbx"></td><td>#10</td><td>Maria Garcia</td><td>69</td><td style="font-size:13px;color:var(--muted)">Angular, .NET, Azure</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Trending skills tab -->
+  <div id="tab-t" class="tab-pane">
+    <div class="card">
+      <h3 style="font-size:16px;font-weight:700">Market Demand &amp; Skill Values</h3>
+      <p style="font-size:13px;color:var(--muted);margin-top:2px">Current trending skills and their potential point contributions</p>
+      <div class="skills-grid">
+        <div class="sk-card"><div class="sk-top"><span class="dbadge dbadge-h">↑ High</span><span class="sk-pts">+25 pts</span></div><div class="sk-name">Artificial Intelligence/ML</div><div class="sk-growth">Growth <span>+35%</span></div></div>
+        <div class="sk-card"><div class="sk-top"><span class="dbadge dbadge-h">↑ High</span><span class="sk-pts">+22 pts</span></div><div class="sk-name">Cloud Architecture (AWS/Azure)</div><div class="sk-growth">Growth <span>+28%</span></div></div>
+        <div class="sk-card"><div class="sk-top"><span class="dbadge dbadge-h">↑ High</span><span class="sk-pts">+20 pts</span></div><div class="sk-name">Kubernetes/Docker</div><div class="sk-growth">Growth <span>+30%</span></div></div>
+        <div class="sk-card"><div class="sk-top"><span class="dbadge dbadge-h">↑ High</span><span class="sk-pts">+18 pts</span></div><div class="sk-name">React/Next.js</div><div class="sk-growth">Growth <span>+25%</span></div></div>
+        <div class="sk-card"><div class="sk-top"><span class="dbadge dbadge-h">↑ High</span><span class="sk-pts">+20 pts</span></div><div class="sk-name">Python/Data Science</div><div class="sk-growth">Growth <span>+32%</span></div></div>
+        <div class="sk-card"><div class="sk-top"><span class="dbadge dbadge-m">– Medium</span><span class="sk-pts">+19 pts</span></div><div class="sk-name">Cybersecurity</div><div class="sk-growth">Growth <span>+22%</span></div></div>
+        <div class="sk-card"><div class="sk-top"><span class="dbadge dbadge-m">– Medium</span><span class="sk-pts">+15 pts</span></div><div class="sk-name">GraphQL</div><div class="sk-growth">Growth <span>+18%</span></div></div>
+        <div class="sk-card"><div class="sk-top"><span class="dbadge dbadge-m">– Medium</span><span class="sk-pts">+17 pts</span></div><div class="sk-name">Rust Programming</div><div class="sk-growth">Growth <span>+40%</span></div></div>
+        <div class="sk-card"><div class="sk-top"><span class="dbadge dbadge-h">↑ High</span><span class="sk-pts">+16 pts</span></div><div class="sk-name">DevOps/CI-CD</div><div class="sk-growth">Growth <span>+12%</span></div></div>
+        <div class="sk-card"><div class="sk-top"><span class="dbadge dbadge-m">– Medium</span><span class="sk-pts">+14 pts</span></div><div class="sk-name">Blockchain Development</div><div class="sk-growth">Growth <span>+8%</span></div></div>
+        <div class="sk-card"><div class="sk-top"><span class="dbadge dbadge-m">– Medium</span><span class="sk-pts">+15 pts</span></div><div class="sk-name">Mobile Development</div><div class="sk-growth">Growth <span>+10%</span></div></div>
+        <div class="sk-card"><div class="sk-top"><span class="dbadge dbadge-h">↑ High</span><span class="sk-pts">+16 pts</span></div><div class="sk-name">TypeScript</div><div class="sk-growth">Growth <span>+20%</span></div></div>
+      </div>
+      <div class="trend-sum">
+        <div class="ts-card"><div class="ts-lbl">High Demand Skills</div><div class="ts-val">7</div></div>
+        <div class="ts-card"><div class="ts-lbl">Average Point Value</div><div class="ts-val">18</div></div>
+        <div class="ts-card"><div class="ts-lbl">Top Skill Value</div><div class="ts-val">+25</div></div>
+      </div>
+    </div>
+    <div class="how-box">
+      <h4>How Skill Points Work</h4>
+      <ul>
+        <li>Skills are evaluated based on current market demand and growth trends</li>
+        <li>Point values reflect the skill's contribution to overall candidate assessment</li>
+        <li>High demand skills with strong growth receive higher point allocations</li>
+        <li>Candidates demonstrating trending skills receive bonus points in their evaluation</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+
+  ████████╗ █████╗ ██╗     ███████╗███╗   ██╗████████╗ █████╗
+     ██╔══╝██╔══██╗██║     ██╔════╝████╗  ██║╚══██╔══╝██╔══██╗
+     ██║   ███████║██║     █████╗  ██╔██╗ ██║   ██║   ███████║
+     ██║   ██╔══██║██║     ██╔══╝  ██║╚██╗██║   ██║   ██╔══██║
+     ██║   ██║  ██║███████╗███████╗██║ ╚████║   ██║   ██║  ██║
+     ╚═╝   ╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═══╝   ╚═╝   ╚═╝  ╚═╝
+
+  ░█████╗░██████╗░███████╗███╗   ██╗ █████╗
+  ██╔══██╗██╔══██╗██╔════╝████╗  ██║██╔══██╗
+  ███████║██████╔╝█████╗  ██╔██╗ ██║███████║
+  ██╔══██║██╔══██╗██╔══╝  ██║╚██╗██║██╔══██║
+  ██║  ██║██║  ██║███████╗██║ ╚████║██║  ██║
+  ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═══╝╚═╝  ╚═╝
+
+  HOW TO PLUG IN AI (Anthropic Claude API)
+  ─────────────────────────────────────────────────────────────
+
+  This file uses a MOCK engine by default (no API calls).
+  To switch to real AI, do three things:
+
+  STEP 1 ─ Replace `AIProvider.getQuestion()` with a real API call.
+            Look for the block marked  // ── AI HOOK: getQuestion ──
+            Uncomment the fetch() call and add your API key.
+
+  STEP 2 ─ Replace `AIProvider.evaluate()` with a real API call.
+            Look for the block marked  // ── AI HOOK: evaluate ──
+            Uncomment the fetch() call and add your API key.
+
+  STEP 3 ─ Set your API key:
+            const API_KEY = 'sk-ant-...';   ← add this near the top of the script
+
+  The rest of the app (navigation, UI, progress bars, results page)
+  requires zero changes. Every AI interaction goes through these
+  two functions only.
+
+  ─────────────────────────────────────────────────────────────
+     ============================================================ -->
+
+<script>
+'use strict';
+
+// ================================================================
+//  APP STATE
+// ================================================================
+const STATE = {
+  candidate: { name: '', skills: '', exp: '', linkedin: '', photo: '' },
+  level: 1,
+  levelsDone: [],
+  // Per-level conversation history  { role:'user'|'assistant', content:'' }
+  history: { 1: [], 2: [], 3: [] },
+  questionsAnswered: { 1: 0, 2: 0, 3: 0 },
+  results: null,
+};
+
+const Q_PER_LEVEL = 4; // questions per level — change freely
+
+// ================================================================
+//  ╔══════════════════════════════════════════════════════════╗
+//  ║              A I   P R O V I D E R                      ║
+//  ║  All AI logic lives here. Swap mock ↔ real freely.      ║
+//  ╚══════════════════════════════════════════════════════════╝
+// ================================================================
+const AIProvider = {
+
+  // ── Featherless AI API key ──────────────────────────────────────
+  API_KEY: 'rc_8d1b066c9cf0b2b211f40d7539c17dc45b5b584a9d8feee77edb65c13b9d473f',
+  API_URL: 'https://api.featherless.ai/v1/chat/completions',
+  // ───────────────────────────────────────────────────────────────
+
+  /**
+   * getQuestion(level, candidate, history) → Promise<string>
+   *
+   * Called each time the AI should ask the next question.
+   * `history` is an array of {role, content} for this level so far.
+   * Must resolve to a string (the AI's next message).
+   */
+  async getQuestion(level, candidate, history) {
+    // ── Featherless AI Integration ──────────────────────────────────
+    const systemPrompts = {
+      1: `You are a senior recruiter running a Level 1 assessment (Experience & Background) for TalentArena.
+Candidate: ${candidate.name} | Skills: ${candidate.skills} | Exp: ${candidate.exp}yr
+Ask ONE question at a time. After ${Q_PER_LEVEL} user answers, end with: "Thank you! Level 1 complete."
+Be conversational and encouraging. 2-3 sentences max.`,
+      2: `You are a principal engineer running a Level 2 assessment (Technical Skills) for TalentArena.
+Candidate: ${candidate.name} | Skills: ${candidate.skills} | Exp: ${candidate.exp}yr
+Ask ONE technical question at a time, tied to their skills.
+After ${Q_PER_LEVEL} answers, end with: "Excellent! Level 2 complete."`,
+      3: `You are an HR director running a Level 3 assessment (Culture & Collaboration) for TalentArena.
+Candidate: ${candidate.name}
+Ask ONE culture/teamwork question at a time.
+After ${Q_PER_LEVEL} answers, end with: "Wonderful! You have completed all 3 levels. Processing results now..."`,
+    };
+
+    const messages = [
+      { role: 'system', content: systemPrompts[level] },
+      ...(history.length === 0 ? [{ role: 'user', content: 'Begin.' }] : history)
+    ];
+
+    try {
+      const response = await fetch(this.API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${this.API_KEY}`,
+        },
+        body: JSON.stringify({
+          model: 'featherless-ai/Qwen3-235B-A22B',
+          messages: messages,
+          max_tokens: 300,
+          temperature: 0.7,
+        }),
+      });
+      const data = await response.json();
+      return data.choices[0].message.content.trim();
+    } catch (error) {
+      console.error('Featherless AI Error:', error);
+      // Fallback to mock engine if API fails
+      return MockEngine.getQuestion(level, candidate, history);
+    }
+  },
+
+  /**
+   * evaluate(candidate, history) → Promise<ResultObject>
+   *
+   * Called once after all 3 levels are done.
+   * Must resolve to an object matching the shape below.
+   */
+  async evaluate(candidate, history) {
+    // ── Featherless AI Evaluation ───────────────────────────────────
+    const getQA = lvl => {
+      const h = history[lvl];
+      const pairs = [];
+      for (let i = 0; i < h.length - 1; i += 2) {
+        pairs.push(`Q: ${h[i].content}\nA: ${h[i+1]?.content || ''}`);
+      }
+      return pairs.join('\n\n') || '(no data)';
+    };
+
+    const prompt = `Evaluate this TalentArena candidate. Return ONLY raw JSON.
+Candidate: ${candidate.name} | Skills: ${candidate.skills} | Exp: ${candidate.exp}yr
+Level 1:\n${getQA(1)}\nLevel 2:\n${getQA(2)}\nLevel 3:\n${getQA(3)}
+
+JSON shape (no markdown):
+{
+  "overallScore": <40-100>,
+  "matchLabel": "<Excellent Match|Strong Match|Good Match>",
+  "breakdown": {
+    "problemSolving":<int>, "technicalSkills":<int>,
+    "experienceLevel":<int>, "cultureFit":<int>, "communication":<int>
+  },
+  "levelScores": {"1":<int>,"2":<int>,"3":<int>},
+  "levelFeedback": {"1":"...","2":"...","3":"..."},
+  "expertComments": {"technical":"...","manager":"...","culture":"..."},
+  "skillValidation": "<Confirmed|Attention|Needs Review>",
+  "isTopPerformer": <true|false>
+}`;
+
+    try {
+      const response = await fetch(this.API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${this.API_KEY}`,
+        },
+        body: JSON.stringify({
+          model: 'featherless-ai/Qwen3-235B-A22B',
+          messages: [{ role: 'user', content: prompt }],
+          max_tokens: 800,
+          temperature: 0.3,
+        }),
+      });
+      const data = await response.json();
+      const raw = data.choices[0].message.content.replace(/```json|```/g,'').trim();
+      return JSON.parse(raw);
+    } catch (error) {
+      console.error('Featherless AI Evaluation Error:', error);
+      // Fallback to mock engine if API fails
+      return MockEngine.evaluate(candidate, history);
+    }
+  },
+};
+
+// ================================================================
+//  MOCK ENGINE  (scripted questions + fixed scoring)
+//  Replace this entirely once you plug in real AI above.
+// ================================================================
+const MockEngine = {
+
+  questions: {
+    1: [
+      name => `Welcome, ${name}! Let's start with Level 1. Tell me about your most impactful project — what was the goal and what did you personally contribute?`,
+      ()   => `Great to hear! How did you handle the biggest technical challenge during that project?`,
+      ()   => `Thanks for sharing that. Can you walk me through a time when you had to learn something new quickly to meet a deadline?`,
+      ()   => `Last question for Level 1 — how do you approach prioritising tasks when everything feels urgent?`,
+    ],
+    2: [
+      (_, c) => `Welcome to Level 2 — Technical Skills. Based on your background in ${c.skills}, describe how you would architect a scalable REST API from scratch.`,
+      ()     => `Interesting approach! How do you handle error handling and logging in production systems?`,
+      ()     => `Good answer. Walk me through how you ensure code quality in a fast-moving team — testing strategies, reviews, tooling?`,
+      ()     => `Final technical question: describe a performance bottleneck you identified and fixed. What was the root cause and the solution?`,
+    ],
+    3: [
+      name => `Welcome to Level 3 — Culture & Collaboration. Tell me about your best experience working in a team. What made it work so well?`,
+      ()   => `Love hearing that. Describe a situation where you disagreed with a colleague or manager. How did you handle it?`,
+      ()   => `How do you help onboard or mentor junior teammates?`,
+      ()   => `Last question: what kind of work environment brings out your best performance, and why?`,
+    ],
+  },
+
+  getQuestion(level, candidate, history) {
+    const qIdx = Math.floor(history.length / 2); // every 2 messages = 1 Q+A pair
+    const qs = this.questions[level];
+    const q = qs[Math.min(qIdx, qs.length - 1)];
+    if (history.length === 0) {
+      return Promise.resolve(q(candidate.name, candidate));
+    }
+    // After all questions answered, return closing message
+    if (qIdx >= Q_PER_LEVEL) {
+      const closers = {
+        1: `Thank you, ${candidate.name}! Level 1 complete. Your responses have been recorded.`,
+        2: `Excellent technical responses, ${candidate.name}! Level 2 complete.`,
+        3: `Wonderful! You've completed all 3 assessment levels. Processing your results now…`,
+      };
+      return Promise.resolve(closers[level]);
+    }
+    return Promise.resolve(q(candidate.name, candidate));
+  },
+
+  evaluate(candidate, history) {
+    // Simple deterministic mock score based on answer length
+    const totalWords = [1, 2, 3].reduce((acc, lvl) => {
+      return acc + history[lvl]
+        .filter(m => m.role === 'user')
+        .reduce((s, m) => s + m.content.split(' ').length, 0);
+    }, 0);
+    const base = Math.min(60 + Math.floor(totalWords / 8), 97);
+    const vary = (n, d) => Math.min(100, Math.max(30, n + Math.floor(Math.random() * d * 2) - d));
+
+    const ps = vary(base, 5);
+    const ts = vary(base - 3, 6);
+    const el = vary(base - 2, 4);
+    const cf = vary(base + 2, 5);
+    const co = vary(base - 1, 4);
+    const overall = Math.round((ps + ts + el + cf + co) / 5);
+
+    return Promise.resolve({
+      overallScore: overall,
+      matchLabel: overall >= 85 ? 'Excellent Match' : overall >= 70 ? 'Strong Match' : 'Good Match',
+      breakdown: { problemSolving: ps, technicalSkills: ts, experienceLevel: el, cultureFit: cf, communication: co },
+      levelScores: { '1': vary(base, 4), '2': vary(base - 3, 6), '3': vary(base + 2, 4) },
+      levelFeedback: {
+        '1': 'Demonstrated solid experience and clear communication of past work.',
+        '2': 'Showed good understanding of technical concepts and system design.',
+        '3': 'Expressed strong collaborative values and positive team mindset.',
+      },
+      expertComments: {
+        technical: 'Strong foundational skills with good architectural thinking.',
+        manager: 'Communicates clearly and shows good ownership of their work.',
+        culture: 'Values align well with collaborative, high-trust environments.',
+      },
+      skillValidation: overall >= 75 ? 'Confirmed' : 'Attention',
+      isTopPerformer: overall >= 85,
+    });
+  },
+};
+
+// ================================================================
+//  NAVIGATION
+// ================================================================
+const ALL_PAGES = ['home', 'profile', 'assessment', 'processing', 'results', 'rankings'];
+
+function goTo(id) {
+  ALL_PAGES.forEach(p => {
+    const el = document.getElementById('page-' + p);
+    if (el) el.classList.remove('active');
+  });
+  const t = document.getElementById('page-' + id);
+  if (t) t.classList.add('active');
+  renderNav(id);
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  STATE.level = 1;
+  STATE.levelsDone = [];
+  STATE.history = { 1: [], 2: [], 3: [] };
+  STATE.questionsAnswered = { 1: 0, 2: 0, 3: 0 };
+  STATE.results = null;
+  document.getElementById('chat-wrap').innerHTML = '';
+  goTo('home');
+}
+
+function renderNav(page) {
+  const na = document.getElementById('nav-actions');
+  const navMap = {
+    home:       `<button class="nav-btn" onclick="goTo('rankings')">Rankings</button>`,
+    rankings:   `<button class="nav-btn" onclick="goHome()">Back to Home</button>`,
+    profile:    `<button class="nav-btn" onclick="goHome()">← Back</button>`,
+    assessment: `<span class="nav-tag" id="nav-lv-tag">Level 1 of 3</span>`,
+    results:    `<button class="nav-btn" onclick="goTo('rankings')">View Rankings</button>`,
+  };
+  na.innerHTML = navMap[page] || '';
+}
+
+// ================================================================
+//  PROFILE
+// ================================================================
+function previewPhoto(input) {
+  if (!input.files || !input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    STATE.candidate.photo = e.target.result;
+    document.getElementById('avatar-preview').innerHTML = `<img src="${e.target.result}" alt="avatar">`;
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+function startAssessment() {
+  const name   = document.getElementById('f-name').value.trim();
+  const skills = document.getElementById('f-skills').value.trim();
+  const exp    = document.getElementById('f-exp').value.trim();
+  let ok = true;
+
+  function validate(val, errId, inputId) {
+    const empty = !val;
+    document.getElementById(errId).style.display  = empty ? 'block' : 'none';
+    document.getElementById(inputId).classList.toggle('err', empty);
+    if (empty) ok = false;
+  }
+
+  validate(name,   'err-name',   'f-name');
+  validate(skills, 'err-skills', 'f-skills');
+  validate(exp,    'err-exp',    'f-exp');
+  if (!ok) return;
+
+  STATE.candidate = {
+    name, skills, exp,
+    linkedin: document.getElementById('f-linkedin').value.trim(),
+    photo: STATE.candidate.photo,
+  };
+  initAssessment();
+}
+
+// ================================================================
+//  ASSESSMENT ENGINE
+// ================================================================
+const LEVEL_LABELS = {
+  1: 'Experience & Background',
+  2: 'Technical Skills',
+  3: 'Culture & Collaboration',
+};
+const LEVEL_HINTS = {
+  1: 'Level 1 — Experience & Background  (' + Q_PER_LEVEL + ' questions)',
+  2: 'Level 2 — Technical Skills  (' + Q_PER_LEVEL + ' questions)',
+  3: 'Level 3 — Culture & Collaboration  (' + Q_PER_LEVEL + ' questions)',
+};
+
+function initAssessment() {
+  document.getElementById('chat-wrap').innerHTML = '';
+  STATE.level = 1;
+  STATE.levelsDone = [];
+  STATE.history = { 1: [], 2: [], 3: [] };
+  STATE.questionsAnswered = { 1: 0, 2: 0, 3: 0 };
+  updateLevelUI();
+  goTo('assessment');
+  setInput(false);
+  startLevel(1);
+}
+
+function updateLevelUI() {
+  [1, 2, 3].forEach(l => {
+    const el = document.getElementById('ltab-' + l);
+    el.className = 'level-tab' +
+      (STATE.levelsDone.includes(l) ? ' done' : l === STATE.level ? ' active' : '');
+  });
+  const tag = document.getElementById('nav-lv-tag');
+  if (tag) tag.textContent = `Level ${STATE.level} of 3`;
+  document.getElementById('level-hint').textContent = LEVEL_HINTS[STATE.level];
+
+  const answered = STATE.questionsAnswered[STATE.level];
+  document.getElementById('assess-counter').textContent =
+    `Q${Math.min(answered + 1, Q_PER_LEVEL)} of ${Q_PER_LEVEL} · Level ${STATE.level}`;
+
+  // Progress bar: each level = 33%
+  const base    = (STATE.level - 1) * 33;
+  const lvlPct  = Math.min((answered / Q_PER_LEVEL) * 33, 33);
+  document.getElementById('prog-fill').style.width = (base + lvlPct) + '%';
+}
+
+async function startLevel(lvl) {
+  STATE.level = lvl;
+  updateLevelUI();
+
+  if (lvl > 1) {
+    addBubble(`✅ Starting Level ${lvl} — ${LEVEL_LABELS[lvl]}`, 'sys');
+    await sleep(600);
+  }
+
+  // Ask first question of this level
+  const question = await AIProvider.getQuestion(lvl, STATE.candidate, STATE.history[lvl]);
+  STATE.history[lvl].push({ role: 'assistant', content: question });
+  addBubble(question, 'ai');
+  setInput(true);
+}
+
+async function sendMsg() {
+  const inp = document.getElementById('chat-in');
+  const txt = inp.value.trim();
+  if (!txt) return;
+
+  inp.value = '';
+  setInput(false);
+  addBubble(txt, 'user');
+
+  const lvl = STATE.level;
+  STATE.history[lvl].push({ role: 'user', content: txt });
+  STATE.questionsAnswered[lvl]++;
+  updateLevelUI();
+
+  // Get next AI message
+  const question = await AIProvider.getQuestion(lvl, STATE.candidate, STATE.history[lvl]);
+  STATE.history[lvl].push({ role: 'assistant', content: question });
+  addBubble(question, 'ai');
+
+  const done = STATE.questionsAnswered[lvl] >= Q_PER_LEVEL;
+
+  if (done) {
+    STATE.levelsDone.push(lvl);
+    document.getElementById('ltab-' + lvl).className = 'level-tab done';
+
+    if (lvl < 3) {
+      await sleep(1400);
+      startLevel(lvl + 1);
+    } else {
+      await sleep(1200);
+      runProcessing();
+    }
+  } else {
+    setInput(true);
+  }
+}
+
+// ================================================================
+//  PROCESSING SCREEN
+// ================================================================
+async function runProcessing() {
+  goTo('processing');
+  resetSteps();
+
+  await sleep(900);
+  setStepState('ps-2', 'done');
+  await sleep(600);
+  setStepState('ps-3', 'running');
+  await sleep(400);
+
+  // ── Real work: call AIProvider.evaluate ──
+  const results = await AIProvider.evaluate(STATE.candidate, STATE.history);
+
+  setStepState('ps-3', 'done');
+  await sleep(500);
+  setStepState('ps-4', 'running');
+  await sleep(800);
+  setStepState('ps-4', 'done');
+  document.getElementById('prog-fill').style.width = '100%';
+  await sleep(600);
+
+  renderResults(results);
+  goTo('results');
+}
+
+function resetSteps() {
+  setStepState('ps-1', 'done');
+  setStepState('ps-2', 'running');
+  setStepState('ps-3', 'pending');
+  setStepState('ps-4', 'pending');
+}
+
+function setStepState(id, st) {
+  const row  = document.getElementById(id);
+  row.className = 'step-row ' + st;
+  const icon = row.querySelector('.step-icon');
+  icon.className = 'step-icon ' + st;
+  icon.innerHTML =
+    st === 'done'    ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>` :
+    st === 'running' ? `<svg class="spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>` : '';
+}
+
+// ================================================================
+//  RESULTS PAGE
+// ================================================================
+function renderResults(r) {
+  STATE.results = r;
+  const c = STATE.candidate;
+
+  // Avatar
+  const ra = document.getElementById('res-avatar');
+  if (c.photo) ra.innerHTML = `<img src="${c.photo}" alt="${c.name}">`;
+
+  document.getElementById('res-label').textContent = `Complete evaluation for ${c.name}`;
+  document.getElementById('res-score').innerHTML   = `${r.overallScore} <span>/100</span>`;
+
+  const pill = document.getElementById('res-pill');
+  pill.textContent = r.matchLabel;
+  pill.className   = 'pill ' + (
+    r.matchLabel === 'Excellent Match' ? 'pill-blue' :
+    r.matchLabel === 'Strong Match'    ? 'pill-green' : 'pill-amber'
+  );
+
+  // Breakdown bars
+  const rows = [
+    ['Problem Solving', r.breakdown.problemSolving],
+    ['Technical Skills', r.breakdown.technicalSkills],
+    ['Experience Level', r.breakdown.experienceLevel],
+    ['Culture Fit',      r.breakdown.cultureFit],
+    ['Communication',    r.breakdown.communication],
+  ];
+  document.getElementById('breakdown-rows').innerHTML = rows.map(([lbl, pct]) => `
+    <div class="brow">
+      <div class="brow-top"><span>${lbl}</span><span class="pct">${pct}%</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:0" data-w="${pct}"></div></div>
+    </div>`).join('');
+  setTimeout(() => {
+    document.querySelectorAll('.bar-fill[data-w]').forEach(el => { el.style.width = el.dataset.w + '%'; });
+  }, 150);
+
+  // Level results
+  document.getElementById('level-results').innerHTML = [1, 2, 3].map(l => `
+    <div class="lres">
+      <div class="lres-icon">L${l}</div>
+      <div class="lres-info">
+        <h4>Level ${l}: ${LEVEL_LABELS[l]}</h4>
+        <p>${r.levelFeedback[l] || ''}</p>
+      </div>
+      <div class="lres-score">${r.levelScores[l] || '—'}</div>
+    </div>`).join('');
+
+  // Verification
+  const sv = r.skillValidation;
+  document.getElementById('vi-skill-icon').textContent = sv === 'Confirmed' ? '✅' : sv === 'Attention' ? '⚠️' : '❌';
+  document.getElementById('vi-skill').textContent      = sv;
+  document.getElementById('vi-perf').textContent       = r.breakdown.technicalSkills + '%';
+
+  // Expert comments
+  document.getElementById('exp-tech').textContent = r.expertComments?.technical || '—';
+  document.getElementById('exp-mgr').textContent  = r.expertComments?.manager   || '—';
+  document.getElementById('exp-cult').textContent = r.expertComments?.culture   || '—';
+
+  // Top performer banner
+  document.getElementById('top-banner').style.display = r.isTopPerformer ? 'flex' : 'none';
+
+  // Inject into rankings table
+  const tbody = document.getElementById('rankings-tbody');
+  const cls   = r.matchLabel === 'Excellent Match' ? 'spill-ex' :
+                r.matchLabel === 'Strong Match'    ? 'spill-st' : 'spill-gd';
+  const row = document.createElement('tr');
+  row.style.background = '#eff6ff';
+  row.innerHTML = `
+    <td><b>⭐ You</b></td>
+    <td><b>${c.name} 🆕</b></td>
+    <td style="color:var(--muted);font-size:13px">${c.skills}</td>
+    <td><b>${r.overallScore}</b></td>
+    <td><span class="spill ${cls}">${r.matchLabel}</span></td>`;
+  tbody.insertBefore(row, tbody.firstChild);
+
+  // Update rankings summary
+  const allScores = [95, 92, 89, 87, 84, 81, 78, 75, 72, 69, r.overallScore];
+  document.getElementById('rank-total').textContent = allScores.length;
+  document.getElementById('rank-avg').textContent   = Math.round(allScores.reduce((a, b) => a + b, 0) / allScores.length);
+}
+
+// ================================================================
+//  CHAT UI HELPERS
+// ================================================================
+function addBubble(txt, type) {
+  const wrap = document.getElementById('chat-wrap');
+  const d    = document.createElement('div');
+  d.className = 'bubble ' + (type === 'ai' ? 'bub-ai' : type === 'user' ? 'bub-user' : 'bub-sys');
+  d.textContent = txt;
+  wrap.appendChild(d);
+  wrap.scrollTop = wrap.scrollHeight;
+  return d;
+}
+
+function setInput(on) {
+  const i = document.getElementById('chat-in');
+  const b = document.getElementById('send-btn');
+  i.disabled = !on;
+  b.disabled = !on;
+  if (on) i.focus();
+}
+
+// ================================================================
+//  RANKINGS TABS
+// ================================================================
+function switchTab(paneId, btn) {
+  btn.closest('.tabs').querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById(paneId).classList.add('active');
+}
+
+// ================================================================
+//  UTIL
+// ================================================================
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// ── Boot ──────────────────────────────────────────────────────────
+goTo('home');
+</script>
+</body>
+</html>
